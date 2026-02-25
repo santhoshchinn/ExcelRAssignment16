@@ -1,0 +1,54 @@
+Interview Questions:
+1. Can you explain the difference between user-based and item-based collaborative filtering?
+
+User-based collaborative filtering (UB-CF) recommends items by finding users with similar tastes, offering high personalization but lower scalability. 
+Item-based collaborative filtering (IB-CF) recommends items similar to those a user previously liked, providing better scalability and stability. 
+IB-CF is generally preferred for large datasets, 
+while UB-CF works well when the user base is relatively small. 
+
+Key Comparisons:
+
+    Approach:
+        User-Based: "Users similar to you also liked...".
+        Item-Based: "Because you liked X, you might like Y..."
+        .
+    Performance:
+        UB-CF: Higher accuracy, but suffers from sparsity and slow, online computation.
+        IB-CF: Faster online, better stability because item similarities are more stable than user preferences, but less diverse recommendations.
+    Data Scenarios:
+        UB-CF: Better for small, dense datasets.
+        IB-CF: Better for large, sparse datasets (more items than users).
+    "Cold Start" Problem: IB-CF generally handles new items better, while both struggle with new users having no history. 
+
+When to Use Which?
+
+    Use User-Based for highly personalized, niche, or diverse recommendations (e.g., small social platforms).
+    Use Item-Based for large-scale e-commerce or streaming platforms (e.g., Amazon, Netflix) to ensure speed and stability. 
+
+
+2. What is collaborative filtering, and how does it work?
+
+Collaborative filtering is
+a technique used by recommendation systems to suggest items (movies, products, articles) by analyzing patterns from, and similarities between, users' past behavior. 
+It works by identifying users with similar tastes ("neighbors") and recommending items that those similar users have liked, assuming that users who agreed in the past
+will agree again in the future. 
+
+How Collaborative Filtering Works
+
+    User-Item Matrix: The system creates a large matrix where rows are users, columns are items, and cells contain ratings or interaction data.
+    Finding Similarities: The algorithm compares user profiles to find neighbors who have rated similar items similarly, often using methods like cosine similarity.
+    Making Recommendations:
+        Memory-Based: Finds similar users and recommends items they liked that the current user hasn't seen yet.
+        Model-Based: Uses machine learning models (like matrix factorization) to predict ratings and identify hidden patterns in user preferences, allowing for more scalable recommendations. 
+
+Key Types
+
+    User-User Collaborative Filtering: Finds users similar to you and recommends what they liked.
+    Item-Item Collaborative Filtering: Finds items similar to those you have liked in the past (based on how other users rated them). 
+
+Benefits and Limitations
+
+    Pros: Requires no domain knowledge about the items (e.g., it doesn't need to know a movie is "action," just that people like it) and can offer unexpected, personalized
+ recommendations.
+    Cons: Struggles with the "cold start" problem (new users or items with no history) and has high computational costs
+
